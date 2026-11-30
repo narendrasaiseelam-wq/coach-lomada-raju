@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
 import {
+  Activity,
   ArrowDownRight,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Medal,
   ShieldCheck,
 } from "lucide-react";
 import { affiliationsData, coachProfile, keyHighlights } from "../data/portfolioData";
@@ -158,29 +160,29 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative bg-[#EFEFEF] border-b border-[#1C1C21]/14 overflow-hidden scroll-mt-32"
+      className="relative bg-[#EFEFEF] border-b border-[#E2E2E6] overflow-hidden scroll-mt-32"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-10 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 lg:pt-5 pb-10">
         {/* Top Bar: Interactive National & League Affiliations (7 Official Logos) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="pb-6 mb-8 border-b border-stone-200/80"
+          className="pb-4 mb-5 border-b border-[#E2E2E6]"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A4A52] mb-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A4A52] mb-2.5">
             National &amp; League Affiliations &bull; Click any crest to view full experience
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
             {affiliationsData.map((org) => (
               <button
                 key={org.id}
                 type="button"
                 onClick={() => setActiveAffiliationId(org.id)}
-                className="group flex flex-col items-center text-center gap-2 bg-white/95 rounded-2xl border border-[#1C1C21]/10 px-3 py-3.5 shadow-xs cursor-pointer hover:border-[#B45309] hover:shadow-md transition-all"
+                className="group flex flex-col items-center text-center gap-1.5 bg-white rounded-2xl border border-[#E2E2E6] px-2.5 py-2.5 shadow-xs cursor-pointer hover:border-[#B45309] hover:shadow-md transition-all"
                 title={`View Coach Lomada Raju's role with ${org.fullName}`}
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white border border-[#1C1C21]/8 p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-[#E2E2E6] p-1 flex items-center justify-center shrink-0">
                   <img
                     src={org.logo}
                     alt={`Coach Lomada Raju — ${org.fullName} official affiliation emblem`}
@@ -188,12 +190,12 @@ export default function Hero() {
                   />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="block text-xs font-bold text-[#1C1C21] leading-tight">
+                  <span className="block text-[11px] font-bold text-[#1C1C21] leading-tight">
                     {org.shortName}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#B45309] group-hover:text-[#92400E] transition-colors">
+                  <span className="inline-flex items-center gap-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#B45309] group-hover:text-[#92400E] transition-colors">
                     <span>View Role</span>
-                    <ArrowUpRight className="w-3 h-3" />
+                    <ArrowUpRight className="w-2.5 h-2.5" />
                   </span>
                 </div>
               </button>
@@ -201,8 +203,8 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Headline, Specialisation, Intro, Exact CTAs & Metrics */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Visual-First Hierarchy, Callouts, Audience Pills & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -210,44 +212,66 @@ export default function Hero() {
             className="lg:col-span-6 flex flex-col"
           >
             {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-2.5">
               <span className="h-[2px] w-8 bg-[#B45309]" />
               <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#B45309]">
-                {coachProfile.title}
+                International Strength &amp; Conditioning Coach
               </p>
             </div>
 
             {/* Massive Condensed Display Headline */}
-            <h1 className="font-editorial font-extrabold uppercase text-[#1C1C21] text-[3.75rem] sm:text-[5.25rem] xl:text-[6.25rem] leading-[0.88] tracking-[-0.02em] mb-5">
+            <h1 className="font-editorial font-extrabold uppercase text-[#1C1C21] text-[3.5rem] sm:text-[4.75rem] xl:text-[5.5rem] leading-[0.88] tracking-[-0.02em] mb-3">
               {coachProfile.fullName}
             </h1>
 
-            {/* Explicit Professional Experience & Specialisation (Two-Line Block) */}
-            <p className="text-sm sm:text-base font-bold text-[#B45309] leading-snug max-w-2xl mb-4 border-l-2 border-[#A67C52] pl-3.5">
-              15+ Years International Olympic &amp; Para-Badminton S&amp;C Coach
-              <br />
-              Private 1-on-1 Conditioning at Dhwajam Strength &amp; Conditioning Centre, Hyderabad
+            {/* Signature Angled Brand Ribbon */}
+            <div className="mb-4">
+              <span className="inline-block -skew-x-6 bg-[#B45309] text-white px-4 py-1.5 rounded-md shadow-xs">
+                <span className="inline-block skew-x-6 text-xs sm:text-sm font-bold italic tracking-wide">
+                  15+ Years of Excellence in Elite Sports Performance
+                </span>
+              </span>
+            </div>
+
+            {/* 2 Visual Icon Callout Rows */}
+            <div className="space-y-2.5 mb-4">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-full bg-[#1C1C21] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Medal className="w-4 h-4 text-[#F59E0B]" />
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#1C1C21] leading-snug">
+                  International Olympic &amp; Paralympic Badminton Strength &amp; Conditioning Coach
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-full bg-[#1C1C21] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Activity className="w-4 h-4 text-[#F59E0B]" />
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-[#1C1C21] leading-snug">
+                  One-on-One Athletic Conditioning &amp; Pain-Free Performance at Dhwajam Centre, Hyderabad
+                </p>
+              </div>
+            </div>
+
+            {/* Concise 2-Line First-Person Intro */}
+            <p className="text-xs sm:text-sm text-[#4A4A52] leading-relaxed max-w-2xl mb-4">
+              I am Lomada Raju, an M.Sc. in Yoga postgraduate and International S&amp;C Coach&mdash;bridging 13 years on the track with elite sports science for Olympians, leaders, and everyday individuals.
             </p>
 
-            {/* Conversational First-Person Intro */}
-            <p className="text-sm sm:text-base text-[#4A4A52] leading-relaxed max-w-2xl mb-5">
-              {coachProfile.personalIntro}
-            </p>
-
-            {/* 3-Audience Selector Strip */}
-            <div className="flex flex-wrap gap-2 mb-7">
+            {/* 3 Audience Quick-Path Pills */}
+            <div className="flex flex-wrap gap-2 mb-5">
               <button
                 type="button"
                 onClick={() => scrollToSection("champions")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#1C1C21]/15 bg-white/85 hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E2E6] bg-white hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
               >
                 <span aria-hidden="true">🏅</span>
-                <span>Competitive &amp; Olympic Athletes</span>
+                <span>Athletes &amp; Olympians</span>
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection("personal-coaching")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#1C1C21]/15 bg-white/85 hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E2E6] bg-white hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
               >
                 <span aria-hidden="true">🛡️</span>
                 <span>Ministers, IAS/IPS &amp; Celebrities</span>
@@ -255,21 +279,21 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => scrollToSection("personal-coaching")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#1C1C21]/15 bg-white/85 hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E2E6] bg-white hover:bg-[#1C1C21] hover:text-[#EFEFEF] hover:border-[#1C1C21] text-[#1C1C21] px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
               >
                 <span aria-hidden="true">🌱</span>
-                <span>Students, Parents &amp; Pain-Free Living</span>
+                <span>Parents, Students &amp; Pain Recovery</span>
               </button>
             </div>
 
             {/* Exact Required CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mb-10">
+            <div className="flex flex-wrap items-center gap-3.5 mb-6">
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => scrollToSection("coaching")}
-                className="inline-flex items-center gap-2 bg-[#B45309] hover:bg-[#92400E] text-[#EFEFEF] px-6 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-sm hover:shadow-md transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#B45309] hover:bg-[#92400E] text-[#EFEFEF] px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm hover:shadow-md transition-all cursor-pointer"
               >
                 <span>Explore coaching</span>
                 <ArrowDownRight className="w-4 h-4" />
@@ -280,22 +304,22 @@ export default function Hero() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-2 border border-[#1C1C21]/25 hover:border-[#1C1C21]/50 bg-[#EFEFEF] hover:bg-[#E2E2E5] text-[#1C1C21] px-6 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#1C1C21] hover:bg-[#2A2A32] text-[#EFEFEF] px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm hover:shadow-md transition-all cursor-pointer"
               >
                 <span>Contact coach</span>
-                <ArrowUpRight className="w-4 h-4 text-[#B45309]" />
+                <ArrowUpRight className="w-4 h-4 text-[#F59E0B]" />
               </motion.button>
             </div>
 
             {/* Bottom 4-Column Metric Bar */}
-            <div className="rounded-2xl border border-[#1C1C21]/12 bg-[#E2E2E5]/70 shadow-sm overflow-hidden">
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#1C1C21]/10">
+            <div className="rounded-2xl border border-[#E2E2E6] bg-white shadow-xs overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E2E6]">
                 {keyHighlights.map((item) => (
-                  <div key={item.label} className="p-4 sm:px-4 sm:py-5">
-                    <div className="font-editorial font-extrabold text-xl sm:text-2xl text-[#1C1C21] tracking-tight leading-none mb-1.5 tabular-nums whitespace-nowrap">
+                  <div key={item.label} className="p-3 sm:px-3.5 sm:py-3.5">
+                    <div className="font-editorial font-extrabold text-lg sm:text-xl text-[#1C1C21] tracking-tight leading-none mb-1 tabular-nums whitespace-nowrap">
                       <AnimatedMetric value={item.metric} />
                     </div>
-                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#B45309] mb-1">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#B45309] mb-0.5">
                       {item.label}
                     </div>
                     <div className="text-[11px] text-[#4A4A52] leading-snug">

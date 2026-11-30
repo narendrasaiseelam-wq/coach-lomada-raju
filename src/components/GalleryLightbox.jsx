@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -299,6 +300,19 @@ export default function GalleryLightbox() {
                   <p className="text-xs sm:text-sm text-[#4A4A52] leading-relaxed">
                     {item.description}
                   </p>
+
+                  {item.externalUrl && (
+                    <a
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold uppercase tracking-[0.14em] text-[#B45309] hover:text-[#92400E] transition-colors"
+                    >
+                      <span>{item.externalLabel || "Read Full Article"}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </motion.article>
             ))}
@@ -456,6 +470,18 @@ export default function GalleryLightbox() {
                   <p className="text-sm sm:text-base text-[#E2E2E5]/90 leading-relaxed">
                     {activeItem.description}
                   </p>
+
+                  {activeItem.externalUrl && (
+                    <a
+                      href={activeItem.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#EFEFEF] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      <span>{activeItem.externalLabel || "Read Full Article"}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
 
                 <div className="pt-4 border-t border-[#EFEFEF]/12 flex items-center justify-between text-[11px] text-[#E2E2E5]/60">

@@ -461,6 +461,13 @@ export const championsTrained = [
       "Shoulder durability & upper-body rotational balance for SU5 singles",
       "Rapid between-rally heart-rate recovery & injury-free load progression",
     ],
+    pressLink: {
+      publication: "SPORTSTAR • THE HINDU",
+      title:
+        "Paris 2024 Paralympics: Silver medallist Thulasimathi reunites with trainer at Gopichand Academy",
+      url: "https://sportstar.thehindu.com/badminton/paris-2024-paralympics-silver-medallist-thulasimathi-murugesan-reunites-with-trainer-gopichand-academy/article68630002.ece",
+      date: "September 11, 2024",
+    },
   },
   {
     id: "srikanth",
@@ -1407,6 +1414,9 @@ export const galleryItems = [
     location: "Sportstar • The Hindu Group",
     year: "Sep 2024",
     image: "/images/champ-tulasi-murugesan.jpg",
+    externalUrl:
+      "https://sportstar.thehindu.com/badminton/paris-2024-paralympics-silver-medallist-thulasimathi-murugesan-reunites-with-trainer-gopichand-academy/article68630002.ece",
+    externalLabel: "Read on Sportstar (The Hindu)",
     description:
       "Featured in Sportstar (Sept 11, 2024) celebrating Thulasimathi Murugesan's historic Paris 2024 Paralympic Silver medal. As I shared in the interview, our key was carefully balancing sand training, weights, and medicine-ball work so she built power without overloading or risking injury.",
   },

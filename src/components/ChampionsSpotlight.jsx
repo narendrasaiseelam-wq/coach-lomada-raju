@@ -3,9 +3,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Award,
   ChevronLeft,
   ChevronRight,
+  Newspaper,
   Trophy,
   Users,
   X,
@@ -311,6 +313,32 @@ export default function ChampionsSpotlight() {
                         ))}
                       </ul>
                     )}
+
+                    {activeChampion.pressLink && (
+                      <a
+                        href={activeChampion.pressLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 block rounded-xl border border-[#B45309]/45 bg-[#1C1C21]/75 hover:bg-[#1C1C21] hover:border-[#F59E0B] p-3.5 transition-all group"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                            <Newspaper className="w-3.5 h-3.5" />
+                            <span>{activeChampion.pressLink.publication}</span>
+                          </span>
+                          <span className="text-[10px] font-semibold text-[#E2E2E5]/60">
+                            {activeChampion.pressLink.date}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-semibold text-[#EFEFEF] leading-snug mb-2 group-hover:text-white">
+                          {activeChampion.pressLink.title}
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F59E0B] group-hover:underline">
+                          <span>Read Full Feature</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -417,6 +445,32 @@ export default function ChampionsSpotlight() {
                           </li>
                         ))}
                       </ul>
+                    )}
+
+                    {activeChampion.pressLink && (
+                      <a
+                        href={activeChampion.pressLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 block rounded-xl border border-[#B45309]/45 bg-[#EFEFEF]/[0.04] hover:border-[#F59E0B] p-3 transition-all group"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                            <Newspaper className="w-3.5 h-3.5" />
+                            <span>{activeChampion.pressLink.publication}</span>
+                          </span>
+                          <span className="text-[10px] font-semibold text-[#E2E2E5]/60">
+                            {activeChampion.pressLink.date}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#EFEFEF] leading-snug mb-1.5">
+                          {activeChampion.pressLink.title}
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F59E0B]">
+                          <span>Read Full Feature</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </a>
                     )}
                   </div>
                 </div>

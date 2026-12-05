@@ -6,7 +6,7 @@ import ArenaMarquee from "./ArenaMarquee";
 
 const NAV_LINKS = [
   { id: "home", label: "HOME" },
-  { id: "archive", label: "ARCHIVE" },
+  { id: "archive", label: "ACHIEVEMENTS" },
   { id: "champions", label: "CHAMPIONS" },
   { id: "about", label: "ABOUT" },
   { id: "coaching", label: "COACHING" },

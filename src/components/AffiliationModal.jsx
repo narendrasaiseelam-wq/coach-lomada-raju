@@ -98,11 +98,10 @@ export default function AffiliationModal({ activeId, onSelectOrg, onClose }) {
                     key={org.id}
                     type="button"
                     onClick={() => onSelectOrg(org.id)}
-                    className={`inline-flex items-center gap-2.5 rounded-full py-2 px-3.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                      isSelected
+                    className={`inline-flex items-center gap-2.5 rounded-full py-2 px-3.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${isSelected
                         ? "bg-[#B45309] text-[#EFEFEF]"
                         : "bg-[#EFEFEF]/8 text-[#E2E2E5]/75 hover:bg-[#EFEFEF]/16 hover:text-[#EFEFEF]"
-                    }`}
+                      }`}
                   >
                     <img
                       src={org.logo}
@@ -230,11 +229,10 @@ export default function AffiliationModal({ activeId, onSelectOrg, onClose }) {
                           type="button"
                           onClick={() => setSlideState({ id: activeId, idx })}
                           aria-label={`View photo ${idx + 1}`}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${
-                            idx === safeSlideIdx
+                          className={`h-2 rounded-full transition-all cursor-pointer ${idx === safeSlideIdx
                               ? "w-6 bg-[#B45309]"
                               : "w-2 bg-[#1C1C21]/25 hover:bg-[#1C1C21]/50"
-                          }`}
+                            }`}
                         />
                       ))}
                     </div>

@@ -112,18 +112,6 @@ function AnimatedMetric({ value }) {
       return () => controls.stop();
     }
 
-    if (value === "3:16.43") {
-      const controls = animate(0, 196.43, {
-        duration: 1.4,
-        ease: "easeOut",
-        onUpdate: (latest) => {
-          const mins = Math.floor(latest / 60);
-          const secs = (latest % 60).toFixed(2).padStart(5, "0");
-          setDisplay(`${mins}:${secs}`);
-        },
-      });
-      return () => controls.stop();
-    }
   }, [isInView, value]);
 
   return <span ref={ref}>{display}</span>;
@@ -417,7 +405,7 @@ export default function Hero() {
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E2E6]">
             {keyHighlights.map((item) => (
               <div key={item.label} className="p-4 sm:px-5 sm:py-4">
-                <div className="font-editorial font-extrabold text-xl sm:text-2xl text-[#1C1C21] tracking-tight leading-none mb-1 tabular-nums whitespace-nowrap">
+                <div className="font-editorial font-extrabold text-lg sm:text-xl xl:text-2xl text-[#1C1C21] tracking-tight leading-tight mb-1 tabular-nums">
                   <AnimatedMetric value={item.metric} />
                 </div>
                 <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#B45309] mb-0.5">

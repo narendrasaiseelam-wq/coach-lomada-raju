@@ -316,7 +316,7 @@ export const affiliationsData = [
 
 export const keyHighlights = [
   { metric: "15+", label: "Years Coaching", detail: "Strength & conditioning since 2010" },
-  { metric: "3:16.43", label: "National Record", detail: "4×400m relay, Junior Federation Cup (2006)" },
+  { metric: "Junior National", label: "New Meet Record Holder", detail: "4×400m relay, Junior Federation Cup (2006)" },
   { metric: "98", label: "Track Medals", detail: "14 National, 29 State & 55 University/District" },
   { metric: "BAI - SAI & NIS", label: "Certified", detail: "Badminton Association of India, SAI & NIS Patiala" },
 ];

@@ -277,6 +277,8 @@ export default function Hero() {
                         <img
                           src={slide.src}
                           alt={slide.alt}
+                          width="540"
+                          height="420"
                           className={`relative z-10 w-full h-full object-contain transition-transform duration-[2800ms] ease-out ${
                             isActive ? "scale-[1.03]" : "scale-100"
                           }`}
@@ -382,6 +384,8 @@ export default function Hero() {
                     <img
                       src={org.logo}
                       alt={`Coach Lomada Raju — ${org.fullName} official affiliation emblem`}
+                      width="44"
+                      height="44"
                       className="w-full h-full object-contain"
                     />
                   </div>

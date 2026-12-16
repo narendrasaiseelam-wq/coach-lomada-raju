@@ -129,7 +129,9 @@ export default function CareerTimeline() {
                           <span className="w-8 h-8 rounded-lg bg-white border border-[#1C1C21]/10 p-1 flex items-center justify-center shrink-0">
                             <img
                               src={item.orgLogo}
-                              alt={`${item.role} official organization logo`}
+                              alt={`Lomada Raju — ${item.role} official organization logo`}
+                              width="32"
+                              height="32"
                               className="w-full h-full object-contain"
                             />
                           </span>
@@ -180,6 +182,8 @@ export default function CareerTimeline() {
                           <img
                             src={item.image}
                             alt={`Coach Lomada Raju — ${item.role} (${item.period})`}
+                            width="208"
+                            height="160"
                             className={`w-full h-full object-cover ${item.imagePosition || "object-top"}`}
                           />
                         </div>

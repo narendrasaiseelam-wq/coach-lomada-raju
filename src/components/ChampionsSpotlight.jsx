@@ -84,6 +84,8 @@ function ChampionVisual({ champion, compact = false }) {
               <img
                 src={slide.src}
                 alt={`Coach Lomada Raju with ${champion.name} — ${slide.caption}`}
+                width="540"
+                height="370"
                 className="relative z-10 w-full h-full object-contain"
               />
             </div>

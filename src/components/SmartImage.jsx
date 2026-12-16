@@ -10,6 +10,8 @@ export default function SmartImage({
   objectPosition = "object-top",
   fit = "cover",
   label,
+  width = 800,
+  height = 600,
 }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const hasError = !src || failedSrc === src;
@@ -59,6 +61,8 @@ export default function SmartImage({
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         onError={() => setFailedSrc(src)}
         className={`${imageFitClasses} transition-transform duration-700 ease-out group-hover:scale-[1.03] ${imgClassName}`}
       />
